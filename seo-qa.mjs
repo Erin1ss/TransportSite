@@ -116,7 +116,7 @@ for (const page of pages) {
   }
 }
 
-const criticalImage = path.join(root, "images", "webp", "vizit1-1098.webp");
+const criticalImage = path.join(root, "images", "webp", "ford-transit-1500.webp");
 if (fs.existsSync(criticalImage) && fs.statSync(criticalImage).size < 150000) addPass(`hero WebP оптимизирован: ${fs.statSync(criticalImage).size} байт`);
 else addWarning("hero WebP не найден или превышает 150 КБ");
 
@@ -236,8 +236,8 @@ async function runProductionQa() {
   }
 
   const rootPage = await productionGet(`${origin}/`);
-  if (!rootPage.error && !/vizit1-760\.webp/.test(rootPage.body)) addError("production homepage: мобильный hero WebP не указан в HTML");
-  for (const asset of ["/images/webp/vizit1-760.webp", "/images/webp/vizit1-1098.webp"]) {
+  if (!rootPage.error && !/ford-transit-960\.webp/.test(rootPage.body)) addError("production homepage: мобильный hero WebP не указан в HTML");
+  for (const asset of ["/images/webp/ford-transit-960.webp", "/images/webp/ford-transit-1500.webp"]) {
     const result = await productionGet(`${origin}${asset}`);
     const size = Number(result.headers?.["content-length"] ?? 0);
     if (result.error || result.status !== 200) addError(`production asset ${asset}: ${result.error || `HTTP ${result.status}`}`);
